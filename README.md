@@ -2,7 +2,7 @@
 
 An encrypted "name → secret value" store that lives only on your iPhone (Safari, iOS 18.4 or later).
 Values are unlocked with Face ID through a passkey and the WebAuthn PRF extension. It is a static
-site: there is no server, no account and no sync. The interface is in Spanish.
+site: there is no server, no account and no sync.
 
 ## Test it locally
 
@@ -10,7 +10,7 @@ Needs Node 20 or later. There is nothing to install.
 
 | Command | What it does |
 |---|---|
-| `make run` | Test mode at http://localhost:8321. A PIN replaces Face ID. Ajustes → "Cargar entradas de ejemplo" adds sample data. Never store real secrets here. |
+| `make run` | Test mode at http://localhost:8321. A PIN replaces Face ID. Settings → "Load sample entries" adds sample data. Never store real secrets here. |
 | `make real` | The published code at http://localhost:8322, with real passkeys (Touch ID) and the service worker. |
 | `make test` | Automated tests. Downloads the NIST vectors if they are missing. |
 | `make check` | Refreshes `sw.js`, verifies the vendored libraries and runs the tests. |

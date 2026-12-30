@@ -75,7 +75,7 @@ ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
 #entries button { --edge: var(--line); color: var(--text); font-weight: 400; text-align: left; overflow-wrap: anywhere; }
 #entries button::before { content: "> " / ""; color: var(--pink); font-weight: 800; }
 #entries button:is(:hover, :active) { --edge: var(--pink); }
-#entries .pending::after { content: " [pendiente]"; color: var(--yellow); }
+#entries .pending::after { content: " [pending]"; color: var(--yellow); }
 #passkeys li { display: flex; gap: .75rem; align-items: center; }
 #passkeys span { flex: 1; overflow-wrap: anywhere; }
 #passkeys button { width: auto; }

@@ -22,15 +22,15 @@ function askPin(title, labels = []) {
     const heading = document.createElement('h2');
     heading.textContent = title;
     const select = document.createElement('select');
-    select.ariaLabel = 'Llave';
+    select.ariaLabel = 'Passkey';
     select.append(...labels.map((label, i) => new Option(label, i)));
     select.hidden = labels.length < 2;
     const input = Object.assign(document.createElement('input'), {
       id: 'dev-pin', type: 'password', inputMode: 'numeric', autocomplete: 'off',
-      required: true, minLength: 4, placeholder: 'PIN (mínimo 4 dígitos)', ariaLabel: 'PIN',
+      required: true, minLength: 4, placeholder: 'PIN (at least 4 digits)', ariaLabel: 'PIN',
     });
-    const ok = Object.assign(document.createElement('button'), { textContent: 'Aceptar', className: 'primary' });
-    const cancel = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Cancelar' });
+    const ok = Object.assign(document.createElement('button'), { textContent: 'OK', className: 'primary' });
+    const cancel = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Cancel' });
     let answer = null;
     form.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -60,23 +60,23 @@ async function fakePrf(pin, { credentialId, salt }) {
 }
 
 export async function register(label) {
-  const { pin } = await askPin(`Elige un PIN de prueba para «${label}»`);
+  const { pin } = await askPin(`Choose a test PIN for “${label}”`);
   const passkey = { credentialId: randomBytes(16), salt: randomBytes(32) };
   return { ...passkey, prfOutput: await fakePrf(pin, passkey) };
 }
 
 export async function unlock(passkeys) {
-  const { pin, index } = await askPin('PIN de prueba', passkeys.map((passkey) => passkey.label));
+  const { pin, index } = await askPin('Test PIN', passkeys.map((passkey) => passkey.label));
   return { record: passkeys[index], prfOutput: await fakePrf(pin, passkeys[index]) };
 }
 
 // Extra settings shown only in test mode.
 export const devTools = {
   samples: [
-    ['Wi-Fi de casa', 'patata-caliente-42'],
-    ['GitHub', 'ghp_ejemplo_no_real'],
-    ['PIN del banco (falso)', '4821'],
-    ['Nota larga', 'Primera línea\nSegunda línea con ñ, á y 🔑'],
+    ['Home Wi-Fi', 'hot-potato-42'],
+    ['GitHub', 'ghp_example_not_real'],
+    ['Bank PIN (fake)', '4821'],
+    ['Long note', 'First line\nSecond line with ñ, á and 🔑'],
   ],
   reset: () => new Promise((resolve, reject) => {
     const request = indexedDB.deleteDatabase(DB_NAME);

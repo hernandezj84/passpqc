@@ -1,7 +1,7 @@
 Build a static web app called "Vault" to be hosted on GitHub Pages.
 It is an encrypted key:value database that lives ONLY on my iPhone (Safari, iOS 18.4+),
 unlocked with Face ID via passkeys (WebAuthn) using the PRF extension. No server, no backend.
-The UI must be in Spanish; code, comments and docs in English.
+The UI, code, comments and docs must be in English.
 
 ## Goal
 - I store entries as "name → secret value" (passwords, API keys, PINs, short notes).
@@ -66,15 +66,15 @@ Requirements:
   ({ id, name, format: "dek-v1" | "hybrid-v1", ciphertext, iv, kemFields?, createdAt, updatedAt }).
 - Call navigator.storage.persist() on startup.
 
-## UI features (Spanish UI)
-- Locked screen: search box and list of names; a large "Desbloquear con Face ID" button;
-  a "Añadir sin desbloquear" button (uses Layer 2).
+## UI features (English UI)
+- Locked screen: search box and list of names; a large "Unlock with Face ID" button;
+  a "Add without unlocking" button (uses Layer 2).
 - Unlocked: add (name + value + optional password generator), edit, delete (in-page confirmation,
   never confirm()), instant search filter.
-- Values hidden by default: "Mostrar" (auto-hides after 15 s) and "Copiar"
+- Values hidden by default: "Show" (auto-hides after 15 s) and "Copy"
   (navigator.clipboard.writeText, only from a user tap). After copying show:
-  "Copiado. Otras apps pueden leer el portapapeles."
-- Auto-lock: on visibilitychange/pagehide, after 60 s idle, and with a "Bloquear" button.
+  "Copied. Other apps can read the clipboard."
+- Auto-lock: on visibilitychange/pagehide, after 60 s idle, and with a "Lock" button.
   On lock, drop the DEK and decrypted private keys from memory and clear decrypted values
   from the DOM.
 - Settings: add another passkey, list or remove passkeys (never allow zero unlock methods),
@@ -100,7 +100,7 @@ Requirements:
   tests.html page): DEK wrap/unwrap, AEAD with AAD, tamper detection (name, ciphertext, IV),
   recovery code, multiple passkeys, hybrid encapsulation/decapsulation round-trip, ML-KEM-768
   known-answer tests, quick-add migration, backup export/import. Mock the PRF output in tests.
-- Feature-detect missing capabilities (no WebAuthn, no PRF, no IndexedDB) and show clear Spanish
+- Feature-detect missing capabilities (no WebAuthn, no PRF, no IndexedDB) and show clear English
   messages.
 - Dark theme, 44 px minimum touch targets, 16 px inputs (no iOS zoom), readable contrast.
 

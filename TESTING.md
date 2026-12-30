@@ -5,22 +5,22 @@ Use an iPhone with iOS 18.4 or later, the deployed HTTPS site, and fake data.
 ## Install and set up
 - [ ] Safari: Share → Add to Home Screen. The icon and the name "Vault" are correct.
 - [ ] Open from the icon: full screen, no Safari toolbar, nothing under the notch or home indicator.
-- [ ] "Crear mi bóveda" asks for Face ID, possibly twice, and finishes.
+- [ ] "Create my vault" asks for Face ID, possibly twice, and finishes.
 - [ ] The recovery code is shown once. Write it down.
 
 ## Entries
-- [ ] Add an entry using "Generar". Edit it. Delete it: the confirmation appears inside the page.
+- [ ] Add an entry using "Generate". Edit it. Delete it: the confirmation appears inside the page.
 - [ ] Search finds names while locked and unlocked, ignoring accents and capitals.
 - [ ] Tapping a field does not zoom the page.
-- [ ] "Mostrar" hides the value again after 15 seconds.
-- [ ] "Copiar" shows the clipboard warning, and pasting in Notes gives the right value.
+- [ ] "Show" hides the value again after 15 seconds.
+- [ ] "Copy" shows the clipboard warning, and pasting in Notes gives the right value.
 
 ## Quick add
-- [ ] While locked, "Añadir sin desbloquear" saves without Face ID. The entry shows "pendiente".
-- [ ] After unlocking, it can be read, and "Convertir ahora" removes "pendiente".
+- [ ] While locked, "Add without unlocking" saves without Face ID. The entry shows "pending".
+- [ ] After unlocking, it can be read, and "Convert now" removes "pending".
 
 ## Locking
-- [ ] "Bloquear" locks. So does 60 seconds without touching the screen.
+- [ ] "Lock" locks. So does 60 seconds without touching the screen.
 - [ ] Show a value, switch to another app and return: the vault is locked and the value is gone.
 - [ ] Do the same by turning the screen off.
 - [ ] Cancel Face ID: a clear message appears and the vault stays locked.

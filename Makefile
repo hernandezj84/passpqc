@@ -9,7 +9,7 @@ VECTORS := tests/vectors/ml-kem-768.json
 help: ## Show this help
 	@awk -F ':.*## ' '/^[a-z]+:.*## /{printf "  make %-8s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
-run: ## Run in test mode: a PIN replaces Face ID, separate database, sample data in Ajustes
+run: ## Run in test mode: a PIN replaces Face ID, separate database, sample data in Settings
 	PORT=$(PORT) node tools/dev-server.mjs
 
 real: build ## Run the published code with real passkeys (Touch ID) and the service worker

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -15,7 +15,7 @@
   <script type="module" src="app.js"></script>
 </head>
 <body>
-  <p id="dev-banner" hidden>MODO DE PRUEBA · No guardes secretos reales</p>
+  <p id="dev-banner" hidden>TEST MODE · Do not store real secrets</p>
 
   <main id="fatal" hidden>
     <h1>Vault</h1>
@@ -24,26 +24,26 @@
 
   <main id="setup" hidden>
     <h1>Vault</h1>
-    <p>Tus claves, cifradas y guardadas solo en este dispositivo.</p>
-    <p id="install-hint" class="notice" hidden>Antes de empezar, instala la app: toca Compartir y luego «Añadir a pantalla de inicio». La app instalada y Safari no comparten datos.</p>
-    <button id="create-vault" class="primary big">Crear mi bóveda</button>
-    <button id="restore-vault">Restaurar una copia de seguridad</button>
+    <p>Your secrets, encrypted and stored only on this device.</p>
+    <p id="install-hint" class="notice" hidden>Before you start, install the app: tap Share, then “Add to Home Screen”. The installed app and Safari do not share data.</p>
+    <button id="create-vault" class="primary big">Create my vault</button>
+    <button id="restore-vault">Restore a backup</button>
   </main>
 
   <main id="vault" hidden>
     <header>
       <h1>Vault</h1>
-      <button id="open-settings" hidden>Ajustes</button>
-      <button id="lock" hidden>Bloquear</button>
+      <button id="open-settings" hidden>Settings</button>
+      <button id="lock" hidden>Lock</button>
     </header>
     <button id="unlock" class="primary big"></button>
-    <button id="unlock-recovery" class="link">Usar el código de recuperación</button>
+    <button id="unlock-recovery" class="link">Use the recovery code</button>
     <div id="migrate-banner" class="notice" hidden>
       <p id="migrate-text"></p>
-      <button id="migrate">Convertir ahora</button>
+      <button id="migrate">Convert now</button>
     </div>
-    <p id="backup-banner" class="notice" hidden>Haz una copia de seguridad en Ajustes. Si pierdes el dispositivo sin una copia, perderás tus datos.</p>
-    <input id="search" type="search" placeholder="Buscar" aria-label="Buscar" autocomplete="off" autocapitalize="none" spellcheck="false">
+    <p id="backup-banner" class="notice" hidden>Export a backup in Settings. If you lose this device without one, you lose your data.</p>
+    <input id="search" type="search" placeholder="Search" aria-label="Search" autocomplete="off" autocapitalize="none" spellcheck="false">
     <button id="add"></button>
     <ul id="entries"></ul>
     <p id="empty" hidden></p>
@@ -54,52 +54,52 @@
     <p id="detail-value" class="value"></p>
     <div class="row">
       <button id="detail-show" class="primary"></button>
-      <button id="detail-copy" class="primary">Copiar</button>
+      <button id="detail-copy" class="primary">Copy</button>
     </div>
     <div class="row">
-      <button id="detail-edit">Editar</button>
-      <button id="detail-delete" class="danger">Eliminar</button>
+      <button id="detail-edit">Edit</button>
+      <button id="detail-delete" class="danger">Delete</button>
     </div>
-    <button data-close>Cerrar</button>
+    <button data-close>Close</button>
   </dialog>
 
   <dialog id="editor" aria-labelledby="editor-title">
     <form id="editor-form">
       <h2 id="editor-title"></h2>
-      <p id="editor-hint" class="hint" hidden>Podrás ver este valor cuando desbloquees la bóveda.</p>
-      <label for="editor-name">Nombre (se guarda sin cifrar)</label>
+      <p id="editor-hint" class="hint" hidden>You can view this value once you unlock the vault.</p>
+      <label for="editor-name">Name (stored unencrypted)</label>
       <input id="editor-name" required maxlength="200" autocomplete="off" spellcheck="false">
-      <label for="editor-value">Valor secreto</label>
+      <label for="editor-value">Secret value</label>
       <textarea id="editor-value" required rows="3" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></textarea>
       <div class="row">
-        <input id="generator-length" type="number" min="8" max="64" value="20" aria-label="Longitud de la contraseña">
-        <label class="check"><input id="generator-symbols" type="checkbox" checked> Símbolos</label>
-        <button id="generate" type="button">Generar</button>
+        <input id="generator-length" type="number" min="8" max="64" value="20" aria-label="Password length">
+        <label class="check"><input id="generator-symbols" type="checkbox" checked> Symbols</label>
+        <button id="generate" type="button">Generate</button>
       </div>
-      <button class="primary">Guardar</button>
-      <button type="button" data-close>Cancelar</button>
+      <button class="primary">Save</button>
+      <button type="button" data-close>Cancel</button>
     </form>
   </dialog>
 
   <dialog id="settings" aria-labelledby="settings-title">
-    <h2 id="settings-title">Ajustes</h2>
-    <h3>Llaves de acceso</h3>
+    <h2 id="settings-title">Settings</h2>
+    <h3>Passkeys</h3>
     <ul id="passkeys"></ul>
-    <button id="add-passkey">Añadir otra llave</button>
-    <h3>Código de recuperación</h3>
+    <button id="add-passkey">Add another passkey</button>
+    <h3>Recovery code</h3>
     <p id="recovery-status"></p>
     <button id="create-recovery"></button>
-    <h3>Copia de seguridad</h3>
-    <button id="export">Exportar copia cifrada</button>
-    <button id="import">Importar copia</button>
-    <h3>Huella de la clave pública</h3>
+    <h3>Backup</h3>
+    <button id="export">Export encrypted backup</button>
+    <button id="import">Import backup</button>
+    <h3>Public key fingerprint</h3>
     <p id="fingerprint" class="value"></p>
     <section id="dev-tools" hidden>
-      <h3>Herramientas de prueba</h3>
-      <button id="dev-samples">Cargar entradas de ejemplo</button>
-      <button id="dev-reset" class="danger">Borrar la base de pruebas</button>
+      <h3>Test tools</h3>
+      <button id="dev-samples">Load sample entries</button>
+      <button id="dev-reset" class="danger">Delete the test database</button>
     </section>
-    <button data-close>Cerrar</button>
+    <button data-close>Close</button>
   </dialog>
 
   <dialog id="ask" aria-labelledby="ask-title">
@@ -112,7 +112,7 @@
     </form>
   </dialog>
 
-  <input id="import-file" type="file" accept=".json,application/json" aria-label="Archivo de copia de seguridad" hidden>
+  <input id="import-file" type="file" accept=".json,application/json" aria-label="Backup file" hidden>
   <div id="toast" role="status" aria-live="polite" popover="manual"></div>
 </body>
 </html>

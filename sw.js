@@ -1,6 +1,6 @@
 // Offline support. The page is network-first; every other file is cache-first.
 // VERSION and ASSETS are written by tools/build-sw.mjs (`make build`). Do not edit them by hand.
-const VERSION = '221ccb9a0c6b';
+const VERSION = '02ff8d3d0de8';
 const ASSETS = [
   'app.js',
   'authenticator.js',
